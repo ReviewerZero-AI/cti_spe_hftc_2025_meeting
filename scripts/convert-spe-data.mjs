@@ -138,7 +138,8 @@ function processFile(filename) {
   const title = extractTitle(fileData.teiXml ?? "{}") ?? project.name ?? filename.replace(".json", "");
   const authors = extractAuthors(fileData);
   const controlNumber = extractControlNumber(filename);
-  const manuscriptId = project.name ?? filename.replace(".json", "");
+  const rawName = project.name ?? filename.replace(".json", "");
+  const manuscriptId = rawName.replace(/\.\w+$/, "");
 
   const reviewReport = findReport(reports, "review");
   const refReport = findReport(reports, "references");
